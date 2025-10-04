@@ -43,7 +43,7 @@ local lockfile_path = vim.fn.stdpath("data") .. "/avante/copilot-timer.lock"
 -- Lockfile management
 local function is_process_running(pid)
   if vim.fn.has("win32") == 1 then
-    return vim.fn.system('tasklist /FI "PID eq ' .. pid .. '" 2>NUL | find /I "' .. pid .. '"') ~= ""
+    return vim.fn.system('tasklist /FI "PID eq ' .. pid .. '" 2>NUL | findstr /I "' .. pid .. '"') ~= ""
   else
     return vim.fn.system("ps -p " .. pid .. " > /dev/null 2>&1; echo $?") == "0\n"
   end
